@@ -45,7 +45,7 @@ The **Token Factory** reference implementation includes:
 
 ## 4. Development Practices
 
-- **Modular Structure**: Separation of instructions, views, states, utilities, and errors.
+- **Clean Architecture**: Separation of instructions, views, states, utilities, and errors.
 - **Access Control**: Granular permissions via `onlyOwner`, `onlyPermission`, and `onlyPermissionAdmin` modifiers.
 - **Clean Code**: CPI transactions are isolated into helper functions for improved readability.
 - **High-Performance Testing**: Integrated with **LiteSVM** for fast, lightweight simulation.

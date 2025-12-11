@@ -8,6 +8,8 @@ pub struct Access {
     pub account: Pubkey,
     pub permissions: u128,
     pub permission_admins: u128,
+    pub _padding1: [u8; 8],
+    pub _padding2: [u64; 13],
 }
 
 impl Access {
