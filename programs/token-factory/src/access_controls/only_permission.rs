@@ -1,8 +1,13 @@
 use anchor_lang::prelude::*;
 
-use crate::states::AccessControl;
+use crate::error::ErrorCode;
+use crate::states::Access;
 
-pub fn only_permission(ctx: &AccountLoader<AccessControl>, permission: u128) -> Result<()> {
-    ctx.load()?.check_permission(permission)?;
-    Ok(())
+pub fn only_permission(access: &Option<AccountLoader<Access>>, permission: u128) -> Result<()> {
+    if let Some(access) = access {
+        access.load()?.check_permission(permission)?;
+        Ok(())
+    } else {
+        Err(ErrorCode::UnauthorizedPermission.into())
+    }
 }

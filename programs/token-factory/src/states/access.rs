@@ -2,17 +2,21 @@ use anchor_lang::prelude::*;
 
 use crate::error::ErrorCode;
 
-pub const PERMISSION_CREATE_TOKEN: u128 = 0b1;
-
 #[account(zero_copy)]
 #[derive(InitSpace)]
-pub struct AccessControl {
+pub struct Access {
     pub account: Pubkey,
     pub permissions: u128,
     pub permission_admins: u128,
 }
 
-impl AccessControl {
+impl Access {
+    pub fn initialize(&mut self, account: Pubkey) -> Result<()> {
+        self.account = account;
+        emit!(AccessInitialized { account });
+        Ok(())
+    }
+
     pub fn has_permission(&self, permission: u128) -> bool {
         self.permissions & permission == permission
     }
@@ -52,7 +56,7 @@ impl AccessControl {
         });
         Ok(())
     }
-    
+
     pub fn grant_admin_permission(&mut self, permission: u128) -> Result<()> {
         self.permission_admins |= permission;
         emit!(AdminPermissionGranted {
@@ -70,6 +74,11 @@ impl AccessControl {
         });
         Ok(())
     }
+}
+
+#[event]
+pub struct AccessInitialized {
+    pub account: Pubkey,
 }
 
 #[event]

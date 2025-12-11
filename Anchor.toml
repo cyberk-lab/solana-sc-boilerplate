@@ -6,7 +6,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-token_factory = "An8QtC3DKmLtrvohttrDzvCPd8EanMzmnaK9SA4ayypW"
+token_factory = "6DG8Q5KBjC8UipDajgikmDR6pM8nAtPLzctFpgCUDXbM"
 
 [registry]
 url = "https://api.apr.dev"
